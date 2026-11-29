@@ -18,8 +18,8 @@ const HomeInfo = ({ currentStage }) => {
     return (
       <div className='info-box'>
         <p className='font-medium sm:text-xl text-center'>
-          I am a passionate developer with a knack for creating <br />
-          user-friendly and efficient web applications.
+          I build backend systems, AI applications <br />
+          and full-stack products that scale.
         </p>
 
         <Link to='/about' className='neo-brutalism-white neo-btn'>

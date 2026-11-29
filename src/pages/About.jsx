@@ -22,8 +22,16 @@ const About = () => {
 
       <div className='mt-5 flex flex-col gap-3 text-slate-500'>
         <p>
-          computer science student from IIIT Delhi, specializing in technical
-          education through hands-on learning and building applications.
+          I'm a B.Tech Computer Science and Design student at IIIT Delhi
+          (2023 - 2027) who enjoys building backend systems, AI applications
+          and full-stack products. I'm currently an undergraduate researcher at
+          the MicroBiome Informatics Lab, working on MiFRiX, a distributed
+          microbiome risk assessment platform.
+        </p>
+        <p>
+          I was selected for Amazon ML Summer School 2026 (3,000 of 134,421
+          applicants) and ranked in the top 10% of individual participants at
+          the Goldman Sachs India Hackathon 2026.
         </p>
       </div>
 
@@ -50,9 +58,8 @@ const About = () => {
         <h3 className='subhead-text'>Work Experience.</h3>
         <div className='mt-5 flex flex-col gap-3 text-slate-500'>
           <p>
-            I have worked on various projects, including web development and
-            mobile applications. I am passionate about
-            learning new technologies and applying them to real-world problems.
+            I've worked across research, industry and campus teams, building
+            backend services, data pipelines and websites that real people use.
           </p>
         </div>
 

@@ -1,10 +1,8 @@
-import { headstarter,acm } from "../assets/images";
+import { headstarter } from "../assets/images";
 import {
-    
     contact,
     css,
     risc,
-    
     express,
     git,
     github,
@@ -13,28 +11,17 @@ import {
     linkedin,
     mongodb,
     mysql,
-    photoshop,
     nextjs,
     nodejs,
-    figma,
     cpp,
     java,
-    libgdx,
-    fusion360,
     react,
-    redux,
-    illustrator,
     sigchi,
     pantry,
-    netflix,
-    translator,
     angrybirds,
     python,
     c,
-    
-    
     tailwindcss,
-   
     typescript
 } from "../assets/icons";
 
@@ -76,7 +63,7 @@ export const skills = [
     },
     {
         imageUrl: mysql,
-        name: "MySQL",
+        name: "SQL",
         type: "Database",
     },
     {
@@ -93,11 +80,6 @@ export const skills = [
         imageUrl: react,
         name: "React",
         type: "Frontend",
-    },
-    {
-        imageUrl: redux,
-        name: "Redux",
-        type: "State Management",
     },
     {
         imageUrl: tailwindcss,
@@ -128,54 +110,71 @@ export const skills = [
         imageUrl: java,
         name: "Java",
         type: "Programming Language",
-    },
-    {
-        imageUrl: libgdx,
-        name: "libGDX",
-        type: "Game Development",
-    },
-    {
-        imageUrl: fusion360,
-        name: "Autodesk Fusion 360",
-        type: "Design",
-    },
-    {
-        imageUrl: illustrator,
-        name: "Adobe Illustrator",
-        type: "Design",
-    },
-    {
-        imageUrl: photoshop,
-        name: "Adobe Photoshop",
-        type: "Design",
     }
 ];
 
 
 export const experiences = [
     {
-        title: "Software Engineering Fellowship",
-        company_name: "Headstarter AI, Virtual",
-        icon: headstarter,  // Make sure to import or define the icon
-        iconBg: "#accbe1",
-        date: "Jul 2024 - Aug 2024",
+        title: "Undergraduate Researcher",
+        company_name: "MicroBiome Informatics Lab, IIIT Delhi",
+        icon: python,
+        iconBg: "#b7e4c7",
+        date: "Aug 2025 - Present",
         points: [
-            "Focused on enhancing problem-solving skills while building a personal portfolio and a fully functional inventory management system.",
-            "Integrated APIs and leveraged Firebase for real-time database management and authentication.",
-            "Technologies used: HTML, React, JavaScript, CSS, Firebase, NodeJS, GitHub, Next.js.",
-            "Gained mentorship from industry experts and hands-on experience in building scalable web applications.",
+            "Developing MiFRiX, a distributed microbiome risk assessment platform processing 10k+ biological samples.",
+            "Engineered FastAPI backend pipelines for parallel data processing, reducing execution time by 40%.",
+            "Built fault-tolerant ML workflows and optimized indexing/caching, achieving <120ms API response time under concurrent load.",
+            "Tech Stack: Python, FastAPI, React.js, SQL, ML Pipelines.",
+        ],
+    },
+    {
+        title: "IIITD HCD Website Developer",
+        company_name: "Human-Centered Design, IIIT Delhi",
+        icon: nodejs,
+        iconBg: "#fbc3bc",
+        date: "Jul 2025 - Aug 2025",
+        points: [
+            "Led full-stack development of the official HCD website, improving page load performance by 35%.",
+            "Built RESTful APIs with optimized MongoDB indexing, reducing query time by 30%.",
+            "Designed stateless services for horizontal scaling and integrated Strapi CMS for content management.",
+            "Tech Stack: Node.js, MongoDB, React.js, RESTful APIs, Strapi CMS.",
+        ],
+    },
+    {
+        title: "Intern (Tech)",
+        company_name: "ETS Assessment Services Pvt. Ltd.",
+        icon: java,
+        iconBg: "#fbe2b4",
+        date: "May 2025 - Jul 2025",
+        points: [
+            "Developed multi-tier backend services using Spring Boot and Java for an EdTech platform serving 1k+ users.",
+            "Automated workflows using N8N, reducing manual processing effort by 30%.",
+            "Optimized SQL queries, improving data retrieval efficiency by 25%, with reliable production transaction handling.",
+            "Tech Stack: Java, Spring Boot, SQL, N8N, RESTful APIs.",
         ],
     },
     {
         title: "Webmaster",
-        company_name: "ACM Student Chapter, IIIT Delhi",
-        icon: acm,  // Replace with your actual ACM icon import
+        company_name: "ACM SIGCHI Student Chapter, IIIT Delhi",
+        icon: sigchi,
         iconBg: "#d0f4de",
-        date: "2023 - Present",
+        date: "Dec 2024 - Jan 2025",
         points: [
-            "Maintained and updated the ACM IIITD website, ensuring optimal performance and user engagement.",
-            "Collaborated with design and technical teams to implement UI/UX improvements using React.js, Tailwind CSS, and GSAP.",
-            "Led the development of responsive and accessible web components for college events and activities.",
+            "Reduced website load time by 25% through optimized asset loading and improved UI responsiveness across devices.",
+            "Tech Stack: React.js, Tailwind CSS, Performance Optimization.",
+        ],
+    },
+    {
+        title: "Software Engineering Fellow",
+        company_name: "Headstarter AI, Virtual",
+        icon: headstarter,
+        iconBg: "#accbe1",
+        date: "Jul 2024 - Aug 2024",
+        points: [
+            "Implemented distributed authentication and real-time database synchronization, reducing latency by 20%.",
+            "Improved system throughput through load balancing and optimized database queries for high-concurrency scenarios.",
+            "Tech Stack: React, Node.js, Firebase, Python, GitHub.",
         ],
     },
 ];
@@ -200,11 +199,46 @@ export const socialLinks = [
 
 export const projects = [
     {
-        iconUrl: sigchi,  // Replace with your actual icon import
+        iconUrl: python,
+        theme: 'btn-back-blue',
+        name: 'Adaptive RAG',
+        description: 'A self-improving retrieval system with query rewriting, semantic chunking and hallucination detection. LLM-as-judge grading improved faithfulness by 35% and context recall by 36% over a naive RAG baseline. Built with FastAPI, Qdrant, Gemini and Docker.',
+        link: 'https://github.com/sarabjeetsingh1708/adaptive-rag/tree/main',
+    },
+    {
+        iconUrl: typescript,
+        theme: 'btn-back-orange',
+        name: 'AwaazPe - Agentic Voice Payments',
+        description: 'An agentic AI payment system that uses LLaMA 3 to understand multilingual voice commands and run multi-step UPI workflows, with Sarvam AI speech for Hindi and regional languages and <200ms voice-to-action latency over SSE.',
+        link: 'https://github.com/sarabjeetsingh1708/Voicepay-daidp/tree/fresh-start',
+    },
+    {
+        iconUrl: mysql,
+        theme: 'btn-back-black',
+        name: 'Multi-Chatbot Interaction Platform',
+        description: 'A distributed conversational AI platform handling 5k+ requests/day, with <100ms responses through optimized indexing, async WebSocket messaging and load-balanced ML inference.',
+        link: 'https://github.com/sarabjeetsingh1708/dbms',
+    },
+    {
+        iconUrl: risc,
+        theme: 'btn-back-red',
+        name: 'RISC-V 32I Assembler & Simulator',
+        description: 'A multi-pass assembler and cycle-accurate simulator supporting 40+ RISC-V instructions, with O(n) parsing and symbol resolution and a simulated CPU pipeline and memory hierarchy.',
+        link: 'https://github.com/COsimulator/COproject',
+    },
+    {
+        iconUrl: nodejs,
+        theme: 'btn-back-green',
+        name: 'IIITD HCD Website',
+        description: 'The official Human-Centered Design website for IIIT Delhi, built with React, Node.js, MongoDB and Strapi CMS.',
+        link: 'https://hcd.iiitd.ac.in/',
+    },
+    {
+        iconUrl: sigchi,
         theme: 'btn-back-blue',
         name: 'ACM SIGCHI IIITD Website',
         description: 'Developed a responsive and animated website for the ACM SIGCHI IIITD chapter using React.js, Tailwind CSS, Vite, and GSAP.',
-        link: 'https://sigchi.iiitd.ac.in/',  // Replace with your actual link
+        link: 'https://sigchi.iiitd.ac.in/',
     },
     {
         iconUrl: pantry,
@@ -214,39 +248,10 @@ export const projects = [
         link: 'https://github.com/sarabjeetsingh1708/pantrytracker',  // Replace with your actual link
     },
     {
-        iconUrl: netflix,
-        theme: 'btn-back-red',
-        name: 'Netflix Clone',
-        description: 'Created a responsive Netflix clone with a clean UI, animations, and adaptive layouts using HTML5, CSS3, and JavaScript.',
-        link: 'https://github.com/sarabjeetsingh1708/netflixproject',  // Replace with your actual link
-    },
-    
-    {
-        iconUrl: translator,
-        theme: 'btn-back-yellow',
-        name: 'Language Translator',
-        description: 'A web-based application that enables quick and accurate text translations using a public translation API.',
-        link: 'https://github.com/sarabjeetsingh1708/language-translator',  // Replace with your actual link
-    },
-    {
         iconUrl: angrybirds,
-        theme: 'btn-back-purple',
+        theme: 'btn-back-pink',
         name: 'Angry Birds Clone',
         description: 'A physics-based 2D game built using Java and LibGDX, incorporating bird abilities, power-ups, and level progression.',
-        link: 'https://github.com/sarabjeetsingh1708/game',  // Replace with your actual link
-    },
-    {
-        iconUrl: risc,  // Replace with actual icon import
-        theme: 'btn-back-gray',
-        name: 'RISC32I Assembler - Simulator',
-        description: 'Built a three-pass assembler and simulator for RISC-V 32I architecture in Python with real-time memory/register visualization.',
-        link: 'https://github.com/sarabjeetsingh1708/co-project/tree/main/COproject-main',
-    },
-    {
-        iconUrl: figma,  // Replace with actual icon import
-        theme: 'btn-back-pink',
-        name: 'Donation App Interface',
-        description: 'Designed an app UI on Figma for donating food to people and animals in need, focusing on intuitive UX and emotional design.',
-        link: 'https://www.figma.com/proto/kUFbxIketxPcwjeYNzVo6s/Hi-Fi?type=design&node-id=2-437&t=Qt0JfTosaGi98hnW-1&scaling=min-zoom&page-id=0%3A1',  // Replace with actual Figma link if shareable
+        link: 'https://github.com/sarabjeetsingh1708/game',
     }
 ];
