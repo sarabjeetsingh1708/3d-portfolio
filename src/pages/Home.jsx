@@ -1,37 +1,78 @@
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useEffect, useRef, useState } from "react";
-import { OrbitControls, useProgress } from "@react-three/drei";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { OrbitControls } from "@react-three/drei";
 import { useLocation } from "react-router-dom";
 
 import japanesemusic from "../assets/japanesemusic.mp3";
+import islandScene from "../assets/3d/island.glb";
 import { HomeInfo } from "../components";
 import { soundoff, soundon } from "../assets/icons";
 import NewIsland from "../models/NewIsland";
 
-// Loader component that will be rendered as a regular HTML overlay
-const LoaderOverlay = ({ onLoaded }) => {
-  const { progress, loaded, total } = useProgress();
-  const [rotation, setRotation] = useState(0);
+// Kept across visits to the Home page so the model is only downloaded once.
+let cachedModelUrl = null;
+
+// Downloads the model while reporting real byte progress (0-90%).
+// The last 10% covers parsing the model and putting it on screen.
+const useModelDownload = (src) => {
+  const [url, setUrl] = useState(cachedModelUrl);
+  const [progress, setProgress] = useState(cachedModelUrl ? 90 : 0);
 
   useEffect(() => {
-    const animationId = requestAnimationFrame(() => {
-      setRotation((prev) => (prev + 1) % 360);
-    });
-    return () => cancelAnimationFrame(animationId);
-  }, [rotation]);
+    if (cachedModelUrl) return;
+    let cancelled = false;
 
-  // Check if loading is complete
-  useEffect(() => {
-    if (loaded === total && total > 0) {
-      onLoaded();
-    }
-  }, [loaded, total, onLoaded]);
+    const finish = (finalUrl) => {
+      cachedModelUrl = finalUrl;
+      if (!cancelled) {
+        setProgress(90);
+        setUrl(finalUrl);
+      }
+    };
 
-  // Calculate the circumference of the circle
+    (async () => {
+      try {
+        const res = await fetch(src);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        // With compressed responses content-length is the compressed size,
+        // so it can't be compared with the bytes we receive.
+        const total = res.headers.get("content-encoding")
+          ? 0
+          : Number(res.headers.get("content-length")) || 0;
+
+        if (!res.body || !total) {
+          const blob = await res.blob();
+          return finish(URL.createObjectURL(blob));
+        }
+
+        const reader = res.body.getReader();
+        const chunks = [];
+        let received = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.length;
+          if (!cancelled) setProgress(Math.min(90, (received / total) * 90));
+        }
+        finish(URL.createObjectURL(new Blob(chunks, { type: "model/gltf-binary" })));
+      } catch {
+        // Fall back to letting the 3D loader fetch the file itself.
+        finish(src);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+
+  return { url, progress };
+};
+
+const LoaderOverlay = ({ progress, preparing }) => {
   const radius = 50;
   const circumference = 2 * Math.PI * radius;
-  
-  // Calculate the stroke-dashoffset based on progress
   const dashOffset = circumference * (1 - progress / 100);
 
   return (
@@ -57,26 +98,23 @@ const LoaderOverlay = ({ onLoaded }) => {
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
             transform={`rotate(-90 60 60)`}
-          />
-          <circle
-            cx="60"
-            cy="10"
-            r="4"
-            fill="#ffffff"
-            transform={`rotate(${rotation} 60 60)`}
+            style={{ transition: "stroke-dashoffset 0.2s linear" }}
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="text-white text-xl font-bold">{Math.round(progress)}%</span>
         </div>
       </div>
-      <p className="text-white mt-4 font-medium">Loading Island...</p>
+      <p className="text-white mt-4 font-medium">
+        {preparing ? "Preparing island..." : "Loading island..."}
+      </p>
     </div>
   );
 };
 
 const Home = () => {
-  const audioRef = useRef(new Audio(japanesemusic));
+  // Created on first play so the 3.8 MB music file doesn't compete with the model download.
+  const audioRef = useRef(null);
   const location = useLocation();
 
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
@@ -84,13 +122,23 @@ const Home = () => {
   const [visible, setVisible] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
 
+  const { url: modelUrl, progress } = useModelDownload(islandScene);
+
   useEffect(() => {
-    isPlayingMusic ? audioRef.current.play() : audioRef.current.pause();
+    if (isPlayingMusic) {
+      if (!audioRef.current) {
+        audioRef.current = new Audio(japanesemusic);
+        audioRef.current.loop = true;
+      }
+      audioRef.current.play().catch(() => setIsPlayingMusic(false));
+    } else {
+      audioRef.current?.pause();
+    }
   }, [isPlayingMusic]);
 
   useEffect(() => {
     return () => {
-      audioRef.current.pause();
+      audioRef.current?.pause();
       setIsPlayingMusic(false);
     };
   }, [location]);
@@ -106,9 +154,9 @@ const Home = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const handleLoaded = () => {
+  const handleLoaded = useCallback(() => {
     setIsLoading(false);
-  };
+  }, []);
 
   return (
     <section className="w-full h-screen relative">
@@ -120,12 +168,14 @@ const Home = () => {
           <pointLight position={[-10, -10, -10]} intensity={1} />
           <hemisphereLight skyColor="#ffffff" groundColor="#000000" intensity={1} />
           <OrbitControls enableZoom enablePan enableRotate />
-          <NewIsland position={[0, 0, 0]} />
+          {modelUrl && (
+            <NewIsland url={modelUrl} onLoaded={handleLoaded} position={[0, 0, 0]} />
+          )}
         </Suspense>
       </Canvas>
 
       {/* Loading Overlay - appears on top of the Canvas */}
-      {isLoading && <LoaderOverlay onLoaded={handleLoaded} />}
+      {isLoading && <LoaderOverlay progress={progress} preparing={!!modelUrl} />}
 
       {/* Sound Button */}
       <div className="absolute bottom-5 left-5 z-[100] p-2 bg-white/10 backdrop-blur-sm rounded-full">

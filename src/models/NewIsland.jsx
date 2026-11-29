@@ -1,10 +1,14 @@
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { useEffect } from "react";
-import islandScene from "../assets/3d/island.glb";
 
-const NewIsland = (props) => {
-  const { scene, animations } = useGLTF(islandScene);
+const NewIsland = ({ url, onLoaded, ...props }) => {
+  const { scene, animations } = useGLTF(url);
   const { actions } = useAnimations(animations, scene);
+
+  // This only runs once the model is fully parsed and on screen.
+  useEffect(() => {
+    onLoaded?.();
+  }, [onLoaded]);
 
   useEffect(() => {
     if (actions && Object.keys(actions).length > 0) {
