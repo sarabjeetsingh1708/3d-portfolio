@@ -24,6 +24,13 @@ import figma from './figma.png'
 
 
 
+import springboot from './springboot.svg'
+import fastapi from './fastapi.svg'
+import docker from './docker.svg'
+import postman from './postman.svg'
+import firebase from './firebase.svg'
+import postgresql from './postgresql.svg'
+import linux from './linux.svg'
 import arrow from './arrow.svg'
 import contact from './contact.svg'
 import soundon from './soundon.png'
@@ -42,6 +49,13 @@ import illustrator from './illustrator.png'
 import photoshop from './photoshop.jpg'
 
 export {
+    springboot,
+    fastapi,
+    docker,
+    postman,
+    firebase,
+    postgresql,
+    linux,
     css,
     express,
     git,

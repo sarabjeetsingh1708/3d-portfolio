@@ -17,7 +17,14 @@ import {
     python,
     c,
     tailwindcss,
-    typescript
+    typescript,
+    springboot,
+    fastapi,
+    docker,
+    postman,
+    firebase,
+    postgresql,
+    linux
 } from "../assets/icons";
 
 export const skillGroups = [
@@ -36,30 +43,30 @@ export const skillGroups = [
     {
         title: "Frameworks & Tools",
         skills: [
-            { name: "Spring Boot" },
+            { name: "Spring Boot", imageUrl: springboot },
             { name: "React", imageUrl: react },
             { name: "Node.js", imageUrl: nodejs },
-            { name: "FastAPI" },
-            { name: "Docker" },
+            { name: "FastAPI", imageUrl: fastapi },
+            { name: "Docker", imageUrl: docker },
             { name: "Tailwind CSS", imageUrl: tailwindcss },
             { name: "Git", imageUrl: git },
             { name: "GitHub", imageUrl: github },
-            { name: "Postman" },
-            { name: "Firebase" },
+            { name: "Postman", imageUrl: postman },
+            { name: "Firebase", imageUrl: firebase },
         ],
     },
     {
         title: "Databases",
         skills: [
             { name: "MongoDB", imageUrl: mongodb },
-            { name: "PostgreSQL" },
+            { name: "PostgreSQL", imageUrl: postgresql },
             { name: "Qdrant" },
         ],
     },
     {
         title: "Platforms",
         skills: [
-            { name: "Linux" },
+            { name: "Linux", imageUrl: linux },
             { name: "Windows" },
         ],
     },
