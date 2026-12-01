@@ -27,6 +27,14 @@ const Navbar = () => {
         >
           Projects
         </NavLink>
+        <NavLink
+          to="/contact"
+          className={({ isActive }) =>
+            isActive ? "text-blue-600" : isHomePage ? "text-white" : "text-black"
+          }
+        >
+          Contact
+        </NavLink>
       </nav>
     </header>
   );
