@@ -15,9 +15,8 @@ const Projects = () => {
       </h1>
 
       <p className='text-slate-500 mt-2 leading-relaxed'>
-        I have worked on a variety of projects, including web development,
-        mobile applications, and UI/UX. Here are some of my
-        favorites:
+        From AI systems and agentic apps to backend platforms and the
+        websites I've built for campus teams, here are some of my favorites.
       </p>
 
       <div className='flex flex-wrap my-20 gap-16'>
@@ -28,7 +27,7 @@ const Projects = () => {
               <div className='btn-front rounded-xl flex justify-center items-center'>
                 <img
                   src={project.iconUrl}
-                  alt='threads'
+                  alt={project.name}
                   className='w-1/2 h-1/2 object-contain'
                 />
               </div>
@@ -39,6 +38,18 @@ const Projects = () => {
                 {project.name}
               </h4>
               <p className='mt-2 text-slate-500'>{project.description}</p>
+              {project.tech && (
+                <div className='mt-4 flex flex-wrap gap-2'>
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className='px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-medium'
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
               <div className='mt-5 flex items-center gap-2 font-poppins'>
                 <Link
                   to={project.link}
@@ -46,7 +57,7 @@ const Projects = () => {
                   rel='noopener noreferrer'
                   className='font-semibold text-blue-600'
                 >
-                  Live Link
+                  {project.link.includes("github.com") ? "View Code" : "Visit Site"}
                 </Link>
                 <img
                   src={arrow}
