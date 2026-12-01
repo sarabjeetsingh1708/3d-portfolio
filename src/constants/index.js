@@ -1,4 +1,4 @@
-import { headstarter } from "../assets/images";
+import { headstarter, amazon } from "../assets/images";
 import {
     contact,
     css,
@@ -117,8 +117,8 @@ export const experiences = [
     {
         title: "Amazon ML Summer School 2026",
         company_name: "Amazon",
-        icon: python,
-        iconBg: "#ffd8a8",
+        icon: amazon,
+        iconBg: "#ffffff",
         date: "2026",
         points: [
             "Selected for Amazon ML Summer School (AMLSS) 2026 among 3,000 candidates chosen from 134,421 applicants nationwide.",
