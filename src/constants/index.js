@@ -1,4 +1,4 @@
-import { headstarter, amazon } from "../assets/images";
+import { headstarter, amazon, microbiome, hcd, ets } from "../assets/images";
 import {
     contact,
     css,
@@ -128,8 +128,9 @@ export const experiences = [
     {
         title: "Undergraduate Researcher",
         company_name: "MicroBiome Informatics Lab, IIIT Delhi",
-        icon: python,
-        iconBg: "#b7e4c7",
+        icon: microbiome,
+        iconSize: "88%",
+        iconBg: "#ffffff",
         date: "Aug 2025 - Present",
         points: [
             "Developing MiFRiX, a distributed microbiome risk assessment platform processing 10k+ biological samples.",
@@ -141,8 +142,9 @@ export const experiences = [
     {
         title: "IIITD HCD Website Developer",
         company_name: "Human-Centered Design, IIIT Delhi",
-        icon: nodejs,
-        iconBg: "#fbc3bc",
+        icon: hcd,
+        iconSize: "75%",
+        iconBg: "#1f1f44",
         date: "Jul 2025 - Aug 2025",
         points: [
             "Led full-stack development of the official HCD website, improving page load performance by 35%.",
@@ -154,8 +156,9 @@ export const experiences = [
     {
         title: "Intern (Tech)",
         company_name: "ETS Assessment Services Pvt. Ltd.",
-        icon: java,
-        iconBg: "#fbe2b4",
+        icon: ets,
+        iconSize: "100%",
+        iconBg: "#1a212b",
         date: "May 2025 - Jul 2025",
         points: [
             "Developed multi-tier backend services using Spring Boot and Java for an EdTech platform serving 1k+ users.",
