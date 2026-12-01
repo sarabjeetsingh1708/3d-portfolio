@@ -118,6 +118,7 @@ export const experiences = [
         title: "Amazon ML Summer School 2026",
         company_name: "Amazon",
         icon: amazon,
+        iconSize: "85%",
         iconBg: "#ffffff",
         date: "2026",
         points: [
