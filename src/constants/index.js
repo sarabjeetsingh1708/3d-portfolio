@@ -74,30 +74,6 @@ export const skillGroups = [
     },
 ];
 
-export const achievements = [
-    "Selected for Amazon ML Summer School (AMLSS) 2026 among 3,000 candidates selected from 134,421 applicants nationwide.",
-    "Ranked in the top 10% of individual participants nationwide at the Goldman Sachs India Hackathon 2026.",
-];
-
-export const certifications = [
-    {
-        name: "Machine Learning Specialization",
-        issuer: "DeepLearning.AI & Stanford University",
-        link: "https://www.coursera.org/account/accomplishments/specialization/3H36E4WLJA4X",
-    },
-    {
-        name: "Backend Web Development using Node.js & MongoDB",
-        issuer: "Google Developer Student Clubs",
-        link: "https://www.cert.devtown.in/verify/rSUKh",
-    },
-];
-
-export const leadership = [
-    { role: "Coordinator", org: "Finnexia, Finance Club of IIIT-Delhi", date: "2023 - Present" },
-    { role: "Webmaster", org: "ACM Student Chapter, IIIT Delhi", date: "2024 - Present" },
-    { role: "Full Stack Web Developer", org: "Human-Centered Design, IIIT Delhi", date: "2025 - Present" },
-];
-
 export const experiences = [
     {
         title: "Amazon ML Summer School 2026",

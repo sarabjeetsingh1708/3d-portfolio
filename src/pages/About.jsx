@@ -5,10 +5,7 @@ import {
 
 import { CTA } from "../components";
 import {
-  achievements,
-  certifications,
   experiences,
-  leadership,
   skillGroups,
 } from "../constants";
 
@@ -156,54 +153,6 @@ const About = () => {
             ))}
           </VerticalTimeline>
         </div>
-      </div>
-
-      <div className='py-10 grid md:grid-cols-2 gap-12'>
-        <div>
-          <h3 className='subhead-text'>Achievements</h3>
-          <ul className='mt-6 list-disc ml-5 space-y-3 text-slate-500'>
-            {achievements.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className='subhead-text'>Certifications</h3>
-          <ul className='mt-6 space-y-4'>
-            {certifications.map((cert) => (
-              <li key={cert.name}>
-                <a
-                  href={cert.link}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='font-semibold text-blue-600 hover:underline'
-                >
-                  {cert.name}
-                </a>
-                <p className='text-slate-500 text-sm'>{cert.issuer}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className='py-10'>
-        <h3 className='subhead-text'>Leadership & Activities</h3>
-        <ul className='mt-6 space-y-4'>
-          {leadership.map((item) => (
-            <li
-              key={`${item.role}-${item.org}`}
-              className='flex flex-wrap justify-between gap-x-4'
-            >
-              <span>
-                <span className='font-semibold text-black-500'>{item.role}</span>
-                <span className='text-slate-500'> · {item.org}</span>
-              </span>
-              <span className='text-slate-500 text-sm'>{item.date}</span>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <hr className='border-slate-200' />
