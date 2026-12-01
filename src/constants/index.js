@@ -115,6 +115,16 @@ export const skills = [
 
 export const experiences = [
     {
+        title: "Amazon ML Summer School 2026",
+        company_name: "Amazon",
+        icon: python,
+        iconBg: "#ffd8a8",
+        date: "2026",
+        points: [
+            "Selected for Amazon ML Summer School (AMLSS) 2026 among 3,000 candidates chosen from 134,421 applicants nationwide.",
+        ],
+    },
+    {
         title: "Undergraduate Researcher",
         company_name: "MicroBiome Informatics Lab, IIIT Delhi",
         icon: python,
