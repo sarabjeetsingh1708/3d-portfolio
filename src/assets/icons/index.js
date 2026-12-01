@@ -31,6 +31,8 @@ import postman from './postman.svg'
 import firebase from './firebase.svg'
 import postgresql from './postgresql.svg'
 import linux from './linux.svg'
+import qdrant from './qdrant.svg'
+import windows from './windows.svg'
 import arrow from './arrow.svg'
 import contact from './contact.svg'
 import soundon from './soundon.png'
@@ -49,6 +51,8 @@ import illustrator from './illustrator.png'
 import photoshop from './photoshop.jpg'
 
 export {
+    qdrant,
+    windows,
     springboot,
     fastapi,
     docker,

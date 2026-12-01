@@ -24,7 +24,9 @@ import {
     postman,
     firebase,
     postgresql,
-    linux
+    linux,
+    qdrant,
+    windows
 } from "../assets/icons";
 
 export const skillGroups = [
@@ -60,47 +62,14 @@ export const skillGroups = [
         skills: [
             { name: "MongoDB", imageUrl: mongodb },
             { name: "PostgreSQL", imageUrl: postgresql },
-            { name: "Qdrant" },
+            { name: "Qdrant", imageUrl: qdrant },
         ],
     },
     {
         title: "Platforms",
         skills: [
             { name: "Linux", imageUrl: linux },
-            { name: "Windows" },
-        ],
-    },
-];
-
-export const coreConcepts = [
-    "Data Structures & Algorithms",
-    "Object-Oriented Programming",
-    "REST APIs",
-    "Operating Systems",
-    "Distributed Systems",
-    "Database Indexing",
-    "CI/CD",
-];
-
-export const education = [
-    {
-        school: "Indraprastha Institute of Information Technology, Delhi (IIIT-Delhi)",
-        degree: "B.Tech in Computer Science and Design",
-        date: "2023 - 2027",
-        location: "Delhi, India",
-        details: [
-            "SGPA (6th semester): 8",
-            "Relevant coursework: Data Structures & Algorithms, Operating Systems, Database Systems, Computer Organization, Software Engineering, Human-Computer Interaction",
-        ],
-    },
-    {
-        school: "Bal Bharati Public School, Ganga Ram Branch",
-        degree: "CBSE Class XII & Class X",
-        date: "2021 - 2023",
-        location: "Delhi, India",
-        details: [
-            "Class XII: 85.8% (2023)",
-            "Class X: 84.8% (2021)",
+            { name: "Windows", imageUrl: windows },
         ],
     },
 ];

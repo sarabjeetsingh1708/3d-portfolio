@@ -7,8 +7,6 @@ import { CTA } from "../components";
 import {
   achievements,
   certifications,
-  coreConcepts,
-  education,
   experiences,
   leadership,
   skillGroups,
@@ -79,30 +77,6 @@ const About = () => {
       </div>
 
       <div className='py-10 flex flex-col'>
-        <h3 className='subhead-text'>Education</h3>
-        <div className='mt-8 flex flex-col gap-8'>
-          {education.map((item) => (
-            <div key={item.school}>
-              <div className='flex flex-wrap justify-between gap-x-4'>
-                <h4 className='font-poppins font-semibold text-lg text-black-500'>
-                  {item.school}
-                </h4>
-                <span className='text-slate-500 text-sm'>{item.date}</span>
-              </div>
-              <p className='text-black-500 font-medium'>
-                {item.degree} · {item.location}
-              </p>
-              <ul className='mt-2 list-disc ml-5 space-y-1 text-slate-500 text-sm'>
-                {item.details.map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className='py-10 flex flex-col'>
         <h3 className='subhead-text'>My Skills</h3>
 
         {skillGroups.map((group) => (
@@ -118,21 +92,6 @@ const About = () => {
           </div>
         ))}
 
-        <div className='mt-10'>
-          <h4 className='font-poppins font-semibold text-black-500'>
-            Core Concepts
-          </h4>
-          <div className='mt-4 flex flex-wrap gap-2'>
-            {coreConcepts.map((concept) => (
-              <span
-                key={concept}
-                className='px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-sm'
-              >
-                {concept}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
 
       <div className='py-16'>
