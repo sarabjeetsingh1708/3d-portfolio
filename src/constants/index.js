@@ -17,7 +17,6 @@ import {
     java,
     react,
     sigchi,
-    pantry,
     angrybirds,
     python,
     c,
@@ -239,13 +238,6 @@ export const projects = [
         name: 'ACM SIGCHI IIITD Website',
         description: 'Developed a responsive and animated website for the ACM SIGCHI IIITD chapter using React.js, Tailwind CSS, Vite, and GSAP.',
         link: 'https://sigchi.iiitd.ac.in/',
-    },
-    {
-        iconUrl: pantry,
-        theme: 'btn-back-green',
-        name: 'Pantry Tracker',
-        description: 'A web app that tracks pantry inventory, monitors expiration dates, and sends restocking reminders using Next.js and Firebase.',
-        link: 'https://github.com/sarabjeetsingh1708/pantrytracker',  // Replace with your actual link
     },
     {
         iconUrl: angrybirds,
